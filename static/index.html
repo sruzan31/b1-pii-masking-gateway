@@ -124,7 +124,19 @@
         </a>
         <a href="#copilot-section" data-section="copilot-section" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8l6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
-          <span>AI Copilot</span>
+          <span>Saffron AI</span>
+        </a>
+        <a href="#journey-section" data-section="journey-section" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Protection Journey</span>
+        </a>
+        <a href="#lineage-section" data-section="lineage-section" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.59 7.41L15.42 16.59"/></svg>
+          <span>Data Lineage</span>
+        </a>
+        <a href="#threat-section" data-section="threat-section" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Threat Arena</span>
         </a>
       </nav>
     </div>
@@ -384,8 +396,16 @@
       <!-- Integrity Proof + Audit Trail -->
       <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">
         <div id="integrity-section" class="xl:col-span-5 cyber-card rounded-2xl p-5 space-y-3">
-          <h2 class="font-bold text-base text-white">DB Integrity Proof (9 Tables)</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-bold text-base text-white">Digital Integrity Vault (9 Tables)</h2>
+            <div class="flex items-center gap-2">
+              <button onclick="reverifyIntegrity()" class="btn-tactile px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">Re-Verify</button>
+              <button onclick="runTamperDemo()" class="btn-tactile px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-semibold">Tamper Drill</button>
+            </div>
+          </div>
+          <div id="integrity-tamper-banner" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 p-2.5 text-[11px] text-red-200"></div>
           <div id="integrity-table" class="overflow-x-auto text-xs text-zinc-400">Loading...</div>
+          <div id="integrity-history" class="pt-2 border-t border-white/10 text-[11px] text-zinc-400 space-y-1 max-h-28 overflow-y-auto"></div>
         </div>
 
         <div id="audit-section" class="xl:col-span-7 cyber-card rounded-2xl p-5 space-y-3">
@@ -420,12 +440,66 @@
         </div>
       </section>
 
-      <!-- Keyless Agentic Copilot -->
-      <section id="copilot-section" class="cyber-card-glow rounded-2xl p-5 space-y-3">
-        <div>
-          <h2 class="font-bold text-base text-white">Keyless Agentic Copilot (Capped <code>agent</code> Role)</h2>
-          <p class="text-xs text-zinc-400">"Security is not an option, it's our foundation." — b1gate</p>
+      <!-- Signature 1: Live Data Protection Journey -->
+      <section id="journey-section" class="cyber-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-white">Live Data Protection Journey</h2>
+            <p class="text-xs text-zinc-400">6-stage zero-trust pipeline: Ingestion → AST &amp; Lineage → PII Detection → Policy → Masking &amp; Sweep → Audit</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="journey-role" class="btn-tactile rounded-xl border border-white/10 bg-[#08090C] px-3 py-1.5 text-xs text-zinc-200">
+              <option value="Support">Role: Support</option>
+              <option value="Analyst">Role: Analyst</option>
+              <option value="Auditor">Role: Auditor</option>
+              <option value="Admin">Role: Admin</option>
+            </select>
+            <button onclick="runJourney()" class="btn-tactile px-4 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-semibold">Trace Journey</button>
+          </div>
         </div>
+        <div id="journey-stages" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-3"></div>
+      </section>
+
+      <!-- Signature 4: Interactive Data Lineage -->
+      <section id="lineage-section" class="cyber-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-white">Interactive Data Lineage</h2>
+            <p class="text-xs text-zinc-400">AST-traced source columns, inherited sensitivity tags, and role-specific transformations</p>
+          </div>
+          <button onclick="runLineage()" class="btn-tactile px-4 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-red-500/30 text-red-300 text-xs font-semibold">Analyze Query Lineage</button>
+        </div>
+        <div id="lineage-graph" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- Signature 5: Threat Simulation Arena -->
+      <section id="threat-section" class="cyber-card-glow rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-white">Threat Simulation Arena</h2>
+            <p class="text-xs text-zinc-400">Launch controlled adversarial payloads and inspect live gateway defenses &amp; audit logging</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runThreat('alias_bypass')" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-xs text-zinc-200 font-semibold">Alias / Slice / Concat Bypass</button>
+          <button onclick="runThreat('metadata_probe')" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-xs text-zinc-200 font-semibold">Catalog Probe (sqlite_master)</button>
+          <button onclick="runThreat('where_inference')" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-xs text-zinc-200 font-semibold">WHERE Point-Probing</button>
+          <button onclick="runThreat('role_escalation')" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-xs text-zinc-200 font-semibold">Forged JWT Role Spoof</button>
+          <button onclick="runThreat('dml_mutation')" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-xs text-zinc-200 font-semibold">DROP TABLE Injection</button>
+        </div>
+        <div id="threat-output" class="rounded-xl border border-white/10 bg-[#08090C] p-4 text-xs text-zinc-300">Select a threat scenario above to execute a live controlled defense test.</div>
+      </section>
+
+      <!-- Signature 6: Saffron Security Intelligence (Keyless Agentic Copilot) -->
+      <section id="copilot-section" class="cyber-card-glow rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-white">Saffron Security Intelligence (Keyless Agentic Copilot)</h2>
+            <p class="text-xs text-zinc-400">"Security is not an option, it's our foundation." — b1gate</p>
+          </div>
+          <button onclick="loadIntelligence()" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-zinc-200 font-semibold">Refresh Intel</button>
+        </div>
+        <div id="intel-brief" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="copilot-q" type="text" value="Search where pan is ABCDE0000F" class="flex-1 rounded-xl border border-white/10 bg-[#08090C] px-3 py-2 text-xs text-white focus:border-red-500/60 focus:outline-none" />
           <select id="copilot-role" class="btn-tactile rounded-xl border border-white/10 bg-[#08090C] px-3 py-2 text-xs text-zinc-200">
@@ -480,7 +554,7 @@ function setActiveNav(secId) {
     });
   });
 
-  const sections = ['dashboard', 'query-lab', 'scanner-section', 'role-access', 'audit-section', 'integrity-section', 'copilot-section']
+  const sections = ['dashboard', 'query-lab', 'scanner-section', 'role-access', 'audit-section', 'integrity-section', 'copilot-section', 'journey-section', 'lineage-section', 'threat-section']
     .map(id => document.getElementById(id))
     .filter(Boolean);
   const observer = new IntersectionObserver((entries) => {
@@ -726,7 +800,135 @@ async function runCopilot(retried = false) {
   if (urlPreset && PRESETS[urlPreset]) {
     document.getElementById('sql-input').value = PRESETS[urlPreset];
   }
-  await Promise.all([runCompare(), loadScanCatalog(), runCopilot()]);
+async function runJourney(retried = false) {
+  const sql = document.getElementById('sql-input').value;
+  const backend = document.getElementById('backend-select').value;
+  const role = document.getElementById('journey-role').value;
+  const resp = await fetch('/api/journey', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${DEMO_TOKEN_MAP[role] || ''}` },
+    body: JSON.stringify({ sql, backend })
+  });
+  if (resp.status === 401 && !retried) {
+    await refreshDemoSessions();
+    return runJourney(true);
+  }
+  const data = await resp.json();
+  const box = document.getElementById('journey-stages');
+  box.innerHTML = (data.stages || []).map(st => {
+    const color = st.status === 'BLOCKED' ? 'border-red-500/60 bg-red-500/10 text-red-300' :
+                  st.status === 'PASSED' ? 'border-emerald-500/35 bg-emerald-500/5 text-emerald-300' :
+                  'border-white/10 bg-[#0A0B0F] text-zinc-400';
+    return `<div class="rounded-xl border ${color} p-3 space-y-1.5">
+      <div class="flex items-center justify-between text-[11px] font-bold">
+        <span>${st.step}. ${escapeHtml(st.name)}</span>
+        <span class="px-1.5 py-0.5 rounded bg-black/40 text-[10px]">${escapeHtml(st.status)}</span>
+      </div>
+      <div class="text-[11px] text-zinc-300 leading-snug">${escapeHtml(st.summary)}</div>
+      <div class="text-[10px] text-zinc-500 font-mono">${st.duration_ms} ms</div>
+    </div>`;
+  }).join('');
+}
+
+async function runLineage() {
+  const sql = document.getElementById('sql-input').value;
+  const backend = document.getElementById('backend-select').value;
+  const box = document.getElementById('lineage-graph');
+  const resp = await fetch('/api/lineage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sql, backend })
+  });
+  const data = await resp.json();
+  if (!resp.ok) {
+    box.innerHTML = `<div class="col-span-full rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-200">${escapeHtml(data.detail?.error || 'Lineage blocked')}</div>`;
+    return;
+  }
+  box.innerHTML = (data.lineage || []).map(n => `
+    <div class="rounded-xl border border-white/10 bg-[#0A0B0F] p-3.5 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="font-mono font-bold text-white text-xs">${escapeHtml(n.output_column)}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30">${escapeHtml(n.inherited_tag)}</span>
+      </div>
+      <div class="text-[11px] text-zinc-400">Sources: <code class="font-mono text-zinc-200">${escapeHtml((n.sources || []).join(', ') || 'literal')}</code></div>
+      <div class="grid grid-cols-2 gap-1 text-[10px]">
+        ${Object.entries(n.role_policies || {}).map(([r, p]) => `<div class="rounded bg-white/5 px-2 py-1 flex justify-between"><span class="text-zinc-400">${r}</span><span class="font-semibold text-zinc-100">${escapeHtml(p.action)}</span></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function runThreat(scenarioId) {
+  const backend = document.getElementById('backend-select').value;
+  const resp = await fetch('/api/threats/simulate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${DEMO_TOKEN_MAP['Analyst'] || ''}` },
+    body: JSON.stringify({ scenario_id: scenarioId, backend })
+  });
+  const d = await resp.json();
+  const badge = d.blocked ? '<span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 font-bold">BLOCKED (HTTP 403)</span>'
+                          : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">MITIGATED VIA LINEAGE</span>';
+  document.getElementById('threat-output').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <span class="font-bold text-white text-sm">${escapeHtml(d.title || scenarioId)}</span>
+      ${badge}
+    </div>
+    <div class="mb-1 text-zinc-400">Payload: <code class="font-mono text-red-300 bg-black/50 px-1.5 py-0.5 rounded">${escapeHtml(d.attack_payload || '')}</code></div>
+    <div class="mb-1 text-zinc-300">Defense Layer: <strong class="text-white">${escapeHtml(d.defense_layer || '')}</strong> · Reason: <code class="font-mono text-amber-300">${escapeHtml(d.reason_code || '')}</code></div>
+    <div class="text-emerald-400 font-medium">${escapeHtml(d.mitigation || '')}</div>
+  `;
+  await refreshStatus();
+}
+
+function renderIntegrityHistory(history) {
+  const el = document.getElementById('integrity-history');
+  if (!el || !history || !history.length) return;
+  el.innerHTML = `<div class="font-semibold text-zinc-300 mb-1">Vault Checkpoint History</div>` + history.slice(0, 5).map(h => `
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-mono text-zinc-400">${escapeHtml(h.event_type)}</span>
+      <span class="${h.status.includes('VIOLATION') ? 'text-red-400' : 'text-emerald-400'} font-semibold">${escapeHtml(h.status)}</span>
+    </div>
+  `).join('');
+}
+
+async function reverifyIntegrity() {
+  document.getElementById('integrity-tamper-banner').classList.add('hidden');
+  const backend = document.getElementById('backend-select').value;
+  const integ = await (await fetch(`/api/integrity?backend=${encodeURIComponent(backend)}`)).json();
+  renderIntegrity(integ.snapshot);
+  renderIntegrityHistory(integ.history);
+}
+
+async function runTamperDemo(retried = false) {
+  const backend = document.getElementById('backend-select').value;
+  const resp = await fetch(`/api/integrity/tamper-demo?backend=${encodeURIComponent(backend)}&table=customers`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${ADMIN_TOKEN}` }
+  });
+  if (resp.status === 401 && !retried) {
+    await refreshDemoSessions();
+    return runTamperDemo(true);
+  }
+  const d = await resp.json();
+  const banner = document.getElementById('integrity-tamper-banner');
+  banner.classList.remove('hidden');
+  banner.innerHTML = `<strong>${escapeHtml(d.status)}</strong> (Non-Destructive Drill on <code>${escapeHtml(d.target_table)}</code>): Baseline <code>${escapeHtml(d.baseline_sha256)}</code> ≠ Simulated Drift <code>${escapeHtml(d.simulated_mutated_sha256)}</code> · Real DB untouched!`;
+  renderIntegrityHistory(d.history);
+}
+
+async function loadIntelligence() {
+  const backend = document.getElementById('backend-select').value;
+  const d = await (await fetch(`/api/ai/intelligence?backend=${encodeURIComponent(backend)}`)).json();
+  const s = d.audit_summary || {};
+  document.getElementById('intel-brief').innerHTML = `
+    <div class="rounded-xl border border-white/10 bg-[#0A0B0F] p-3"><div class="text-zinc-400 text-[11px]">Audit Chain</div><div class="font-bold text-sm ${d.audit_chain_valid ? 'text-emerald-400' : 'text-red-400'}">${d.audit_chain_valid ? 'VALID' : 'BROKEN'} (${d.audit_total_entries})</div></div>
+    <div class="rounded-xl border border-white/10 bg-[#0A0B0F] p-3"><div class="text-zinc-400 text-[11px]">Vault Tokens</div><div class="font-bold text-sm text-white">${d.vault_stats?.active_tokens ?? 0} active</div></div>
+    <div class="rounded-xl border border-white/10 bg-[#0A0B0F] p-3"><div class="text-zinc-400 text-[11px]">Integrity Status</div><div class="font-bold text-sm text-emerald-400">${escapeHtml(d.integrity_status || 'VERIFIED')}</div></div>
+    <div class="rounded-xl border border-white/10 bg-[#0A0B0F] p-3"><div class="text-zinc-400 text-[11px]">Blocked / Alerts</div><div class="font-bold text-sm text-red-400">${s.blocked_count ?? 0} denied</div></div>
+  `;
+}
+
+  await Promise.all([runCompare(), loadScanCatalog(), runCopilot(), runJourney(), runLineage(), loadIntelligence()]);
 })();
 </script>
 </body>
