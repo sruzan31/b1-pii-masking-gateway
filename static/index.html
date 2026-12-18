@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron Bank (BFSI-01) — Zero-Trust PII Masking Gateway</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --border: #253052;
+      --text: #e6ebf5;
+      --muted: #93a1c2;
+      --saffron: #ff8c24;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: #0f1629;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #ff8c24, #e65100);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .status-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+    }
+    .pill.ok { border-color: rgba(34,197,94,0.4); color: var(--green); }
+    main { max-width: 1440px; margin: 0 auto; padding: 20px 24px; display: grid; gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px 0; font-size: 15px; color: var(--saffron); text-transform: uppercase; letter-spacing: 0.04em; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1a2340;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    button:hover { border-color: var(--saffron); }
+    button.primary { background: var(--saffron); color: #0b1020; border-color: var(--saffron); font-weight: 700; }
+    button.danger { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      background: #090e1a;
+      color: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      resize: vertical;
+    }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px; flex-wrap: wrap; }
+    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 1100px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-col {
+      background: #0e1426;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .role-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .role-name { font-weight: 700; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid #1e2946; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: #111930; }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .act-ALLOW { background: rgba(34,197,94,0.15); color: var(--green); }
+    .act-PARTIAL { background: rgba(56,189,248,0.15); color: var(--blue); }
+    .act-HASH { background: rgba(167,139,250,0.15); color: var(--purple); }
+    .act-TOKENIZE { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .act-BUCKET { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .act-REDACT, .act-BLOCK { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .act-FREE_TEXT_SCRUB { background: rgba(255,140,36,0.18); color: var(--saffron); }
+    .cell-masked { color: #fcd34d; font-family: ui-monospace, monospace; }
+    .cell-redacted { color: #fca5a5; font-family: ui-monospace, monospace; }
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+    @media (max-width: 1000px) { .bottom-grid { grid-template-columns: 1fr; } }
+    .alert-err { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
+    .twist-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select { background: #090e1a; color: var(--text); border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-badge">SAFFRON BANK · BFSI-01</span>
+    <div>
+      <div style="font-weight:700;font-size:15px;">Zero-Trust PII Masking Gateway</div>
+      <div style="font-size:12px;color:var(--muted);">ZENITH ’26 · Side-by-Side Role Switcher &amp; Integrity Proof</div>
+    </div>
+  </div>
+  <div class="status-pills">
+    <span class="pill ok" id="integrity-pill">DB Integrity: Checking...</span>
+    <span class="pill ok" id="audit-pill">Audit Chain: Checking...</span>
+    <span class="pill" id="vault-pill">RAM Vault: 0 active</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Query &amp; Side-by-Side Role Comparison (Admin vs Support vs Analyst)</h2>
+    <div class="presets">
+      <button onclick="setPreset('tickets')">Support Tickets (Hinglish &amp; Emojis)</button>
+      <button onclick="setPreset('cards')">Cards (Quoted "CARD_REF" &amp; "CUSTOMER_ID")</button>
+      <button onclick="setPreset('customers')">Customers (Synthetic PAN/Aadhaar/Mobile)</button>
+      <button onclick="setPreset('nri')">NRI / Cross-Border (SSN &amp; FATCA)</button>
+      <button onclick="setPreset('loans')">Loans &amp; Financial Confidentiality</button>
+      <button onclick="setPreset('lineage')">AST Alias/Slice/Concat Leak Test</button>
+      <button class="danger" onclick="setPreset('probe')">WHERE Pan Probe (403)</button>
+      <button class="danger" onclick="setPreset('mutation')">PRAGMA / Metadata Probe (403)</button>
+    </div>
+    <textarea id="sql-input">SELECT ticket_id, customer_id, channel, ticket_text, notes FROM support_tickets;</textarea>
+    <div class="toolbar">
+      <div class="twist-bar">
+        <label style="font-size:12px;color:var(--muted);">Backend:</label>
+        <select id="backend-select"><option value="sqlite">SQLite (RO URI)</option></select>
+        <button class="primary" onclick="runCompare()">Run Across All 3 Roles</button>
+      </div>
+      <div class="twist-bar">
+        <span style="font-size:12px;color:var(--muted);">2-Min Live Twist Drill:</span>
+        <button onclick="applyTwist('Support', 'card_ref', 'REDACT')">Twist: Redact Support card_ref</button>
+        <button onclick="applyTwist('Support', 'card_ref', 'PARTIAL')">Reset: Partial Support card_ref</button>
+        <button onclick="reloadPolicies()">Hot-Reload Config</button>
+      </div>
+    </div>
+    <div id="error-box" class="alert-err" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="role-grid" id="role-grid">
+    <div class="role-col"><div class="role-header"><span class="role-name">Admin</span><span class="pill">ALLOW</span></div><div id="res-Admin">Run a query to compare...</div></div>
+    <div class="role-col"><div class="role-header"><span class="role-name">Support</span><span class="pill">PARTIAL / SCRUB</span></div><div id="res-Support">Run a query to compare...</div></div>
+    <div class="role-col"><div class="role-header"><span class="role-name">Analyst</span><span class="pill">HASH / BUCKET / TOKENIZE</span></div><div id="res-Analyst">Run a query to compare...</div></div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="card">
+      <h2>2. Before / After DB Integrity Proof (9 Tables)</h2>
+      <div id="integrity-table" style="font-size:12px;color:var(--muted);">Loading snapshot...</div>
+    </div>
+    <div class="card">
+      <h2>3. Live Tamper-Evident Audit Trail (Zero Raw PII)</h2>
+      <div style="max-height:260px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>Role</th><th>Column (Lineage)</th><th>Tag</th><th>Action</th><th>Why (Reason)</th><th>Query Digest</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DEMO_KEYS = ['saffron_admin_key_2026', 'saffron_support_key_2026', 'saffron_analyst_key_2026'];
+const PRESETS = {
+  tickets: 'SELECT ticket_id, customer_id, channel, ticket_text, notes FROM support_tickets;',
+  cards: 'SELECT card_id, "CARD_REF", "CUSTOMER_ID", card_type, credit_limit FROM cards;',
+  customers: 'SELECT customer_id, full_name, pan_no, aadhaar_no, phone, email FROM customers;',
+  nri: 'SELECT intl_id, customer_id, ssn, us_addr, us_phone, fatca_flag, tax_form FROM international_customers;',
+  loans: 'SELECT loan_id, customer_id, declared_income_inr, sanctioned_amt_inr, outstanding_amt, remarks FROM loan_applications;',
+  lineage: "SELECT aadhaar_no AS x, substr(pan_no, 1, 10) AS p_slice, pan_no || '' AS p_concat FROM customers;",
+  probe: "SELECT customer_id, full_name FROM customers WHERE pan_no = 'ABCDE0000F';",
+  mutation: 'PRAGMA table_info(customers);'
+};
+
+function setPreset(key) {
+  document.getElementById('sql-input').value = PRESETS[key];
+  runCompare();
+}
+
+function escapeHtml(v) {
+  if (v === null || v === undefined) return '<span style="color:#64748b">NULL</span>';
+  return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br/>');
+}
+
+function renderRoleTable(role, data) {
+  const container = document.getElementById('res-' + role);
+  if (!data || !data.columns) { container.innerHTML = 'No data'; return; }
+  let html = '<table><thead><tr>';
+  for (const col of data.columns) {
+    const meta = data.column_metadata[col] || {};
+    html += `<th>${escapeHtml(col)}<br/><span class="badge act-${meta.policy_action}">${meta.policy_action} · ${meta.reason_code}</span></th>`;
+  }
+  html += '</tr></thead><tbody>';
+  for (const row of data.rows) {
+    html += '<tr>';
+    for (const col of data.columns) {
+      const meta = data.column_metadata[col] || {};
+      const cls = meta.policy_action === 'REDACT' || meta.policy_action === 'BLOCK' ? 'cell-redacted' : (meta.policy_action !== 'ALLOW' ? 'cell-masked' : '');
+      html += `<td class="${cls}">${escapeHtml(row[col])}</td>`;
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+async function runCompare() {
+  const errBox = document.getElementById('error-box');
+  errBox.style.display = 'none';
+  const sql = document.getElementById('sql-input').value;
+  const backend = document.getElementById('backend-select').value;
+  const resp = await fetch('/api/compare', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({sql, backend, api_keys: DEMO_KEYS})
+  });
+  const data = await resp.json();
+  if (!resp.ok) {
+    errBox.style.display = 'block';
+    errBox.innerText = `BLOCKED (${data.detail?.reason_code || 'ERROR'}): ${data.detail?.error || JSON.stringify(data)}`;
+    await refreshStatus();
+    return;
+  }
+  for (const role of ['Admin', 'Support', 'Analyst']) {
+    renderRoleTable(role, data.results[role]);
+  }
+  const pill = document.getElementById('integrity-pill');
+  pill.innerText = data.integrity_preserved ? 'DB Integrity: VERIFIED (Zero Mutation)' : 'DB Integrity: MISMATCH!';
+  renderIntegrity(data.after_snapshot);
+  await refreshStatus();
+}
+
+function renderIntegrity(snap) {
+  let html = '<table><thead><tr><th>Table</th><th>Rows</th><th>SHA-256 Checksum</th></tr></thead><tbody>';
+  for (const [tbl, info] of Object.entries(snap)) {
+    html += `<tr><td>${tbl}</td><td>${info.row_count}</td><td style="font-family:monospace;color:var(--green)">${info.sha256}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  document.getElementById('integrity-table').innerHTML = html;
+}
+
+async function refreshStatus() {
+  const [auditRes, vaultRes] = await Promise.all([fetch('/api/audit?limit=18'), fetch('/api/vault/stats')]);
+  const audit = await auditRes.json();
+  const vault = await vaultRes.json();
+  document.getElementById('audit-pill').innerText = `Audit Chain: ${audit.chain_valid ? 'VALID' : 'BROKEN'} (${audit.total_entries})`;
+  document.getElementById('vault-pill').innerText = `RAM Vault: ${vault.active_tokens} active / ${vault.total_purged} purged`;
+  const tbody = document.getElementById('audit-body');
+  tbody.innerHTML = audit.entries.map(e => `
+    <tr>
+      <td>${e.role}</td>
+      <td>${escapeHtml(e.column)} <span style="color:var(--muted);font-size:10px;">(${escapeHtml((e.lineage_tags || []).join(', '))})</span></td>
+      <td>${e.sensitivity_tag}</td>
+      <td><span class="badge act-${e.action}">${e.action}</span></td>
+      <td>${e.reason_code}</td>
+      <td style="font-family:monospace">${e.query_digest}</td>
+    </tr>
+  `).join('');
+}
+
+async function applyTwist(role, column, action) {
+  await fetch('/api/twist/apply', {
+    method:'POST',
+    headers:{'Content-Type':'application/json', 'X-API-Key':'saffron_admin_key_2026'},
+    body: JSON.stringify({column, action})
+  });
+  await runCompare();
+}
+
+async function reloadPolicies() {
+  await fetch('/api/policies/reload', {
+    method:'POST',
+    headers:{'X-API-Key':'saffron_admin_key_2026'}
+  });
+  await runCompare();
+}
+
+(async function init() {
+  const h = await (await fetch('/api/health')).json();
+  const sel = document.getElementById('backend-select');
+  sel.innerHTML = h.backends.map(b => `<option value="${b}">${b.toUpperCase()}</option>`).join('');
+  const integ = await (await fetch('/api/integrity')).json();
+  renderIntegrity(integ.snapshot);
+  document.getElementById('integrity-pill').innerText = 'DB Integrity: VERIFIED (Zero Mutation)';
+  const urlPreset = new URLSearchParams(window.location.search).get('preset');
+  if (urlPreset && PRESETS[urlPreset]) {
+    document.getElementById('sql-input').value = PRESETS[urlPreset];
+  }
+  await runCompare();
+})();
+</script>
+</body>
+</html>

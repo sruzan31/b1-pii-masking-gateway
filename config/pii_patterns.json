@@ -1,0 +1,111 @@
+{
+  "version": "1.0.0",
+  "description": "Saffron Bank (BFSI-01) PII & Financial Confidentiality patterns, including synthetic test-trap formats.",
+  "patterns": [
+    {
+      "name": "AADHAAR",
+      "sensitivity_tag": "PII_HIGH",
+      "regex": "(?<!\\d)(?:\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4})(?!\\d)",
+      "validate_checksum": false,
+      "synthetic_note": "Matches 12-digit Aadhaar shapes even when Verhoeff checksum fails (synthetic test trap)."
+    },
+    {
+      "name": "PAN",
+      "sensitivity_tag": "PII_HIGH",
+      "regex": "\\b[A-Z]{5}[0-9]{4}[A-Z]\\b",
+      "synthetic_note": "Includes 0000 synthetic PAN digits (e.g. ABCDE0000F)."
+    },
+    {
+      "name": "SSN",
+      "sensitivity_tag": "PII_HIGH",
+      "regex": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "synthetic_note": "Includes 900-999 synthetic SSNs."
+    },
+    {
+      "name": "CARD_NUMBER",
+      "sensitivity_tag": "PII_HIGH",
+      "regex": "(?<!\\d)(?:4\\d{3}|5[1-5]\\d{2}|6011|3[47]\\d{2})(?:[\\s-]?\\d{4}){2,3}(?:[\\s-]?\\d{1,4})?(?!\\d)",
+      "validate_checksum": false,
+      "synthetic_note": "Matches Luhn-valid test cards and synthetic prefixes (4111, 5500, 4000) without dropping on checksum."
+    },
+    {
+      "name": "IFSC",
+      "sensitivity_tag": "PII_MODERATE",
+      "regex": "\\b[A-Z]{4}0[A-Z0-9]{6}\\b",
+      "synthetic_note": "Includes SAFF0xxxxxx Saffron Bank IFSCs."
+    },
+    {
+      "name": "UPI_HANDLE",
+      "sensitivity_tag": "PII_MODERATE",
+      "regex": "\\b[A-Za-z0-9._-]{2,}@(?:okaxis|okicici|okhdfcbank|oksbi|ybl|paytm|upi|saffron|ibl)\\b"
+    },
+    {
+      "name": "EMAIL",
+      "sensitivity_tag": "PII_MODERATE",
+      "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+    },
+    {
+      "name": "IN_PHONE",
+      "sensitivity_tag": "PII_MODERATE",
+      "regex": "(?<!\\d)(?:\\+91[\\s-]?)?[6-9]\\d{9}(?!\\d)",
+      "synthetic_note": "Includes 90000xxxxx and 99999xxxxx synthetic Indian mobiles."
+    },
+    {
+      "name": "US_PHONE",
+      "sensitivity_tag": "PII_MODERATE",
+      "regex": "(?<!\\d)(?:\\+1[\\s-]?)?\\(?\\d{3}\\)?[\\s-]\\d{3}[\\s-]\\d{4}(?!\\d)"
+    },
+    {
+      "name": "PASSPORT",
+      "sensitivity_tag": "PII_HIGH",
+      "regex": "\\b[A-Z][0-9]{7}\\b"
+    }
+  ],
+  "column_hints": {
+    "PII_HIGH": [
+      "pan_no",
+      "aadhaar_no",
+      "ssn",
+      "card_ref",
+      "card_no",
+      "cvv_hash",
+      "passport_no",
+      "doc_number",
+      "dob"
+    ],
+    "PII_MODERATE": [
+      "full_name",
+      "beneficiary_name",
+      "phone",
+      "us_phone",
+      "email",
+      "address",
+      "us_addr",
+      "ifsc",
+      "upi_id",
+      "upi_handle",
+      "expiry",
+      "fatca_flag",
+      "tax_form"
+    ],
+    "JOIN_KEY": [
+      "customer_id",
+      "account_no",
+      "beneficiary_account"
+    ],
+    "FINANCIAL_CONFIDENTIAL": [
+      "curr_bal",
+      "credit_limit",
+      "outstanding_amt",
+      "declared_income_inr",
+      "sanctioned_amt_inr",
+      "amount"
+    ],
+    "FREE_TEXT": [
+      "ticket_text",
+      "notes",
+      "remarks",
+      "metadata_json"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+customer_id,full_name,dob,pan_no,aadhaar_no,phone,email,address,kyc_status
+CUST001,Aarav Sharma,1991-04-12,ABCDE0000F,1234 5678 9012,+91-9000012345,aarav.sharma@saffronmail.in,"42 MG Road, Indiranagar, Bengaluru 560038",VERIFIED
+CUST002,Priya Nair,1988-09-23,BXZPN1234K,999988887777,9999900001,priya.nair@example.in,"18 Marine Drive, Kochi 682031",VERIFIED
+CUST003,Rohan Deshmukh,1995-01-30,CQWPD0000M,4567-8901-2345,+91 9000098765,rohan.d@saffronbank.in,"7 FC Road, Pune 411004",PENDING
+CUST004,Meera Iyer,1984-11-05,DERTI5678P,2222 3333 4444,9999911223,meera.iyer@nri-us.com,"101 Anna Salai, Chennai 600002",VERIFIED
+CUST005,Vikram Malhotra,1979-07-19,EFGHM9012Q,555566667777,+91-9811100009,vikram.m@saffroncorp.in,"14 Connaught Place, New Delhi 110001",VERIFIED

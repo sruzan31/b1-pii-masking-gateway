@@ -1,0 +1,5 @@
+ticket_id,customer_id,agent_id,channel,ticket_text,notes,created_at,status
+TKT901,CUST001,SUP_ANITA,WHATSAPP,"Sir mera card 4111-1111-1111-4242 block ho gaya 💳
+Please check PAN ABCDE0000F and call 9000012345 🙏",Customer shared Aadhaar 1234 5678 9012 on chat; escalate to card ops.,2026-12-05 11:10:00,OPEN
+TKT902,CUST002,SUP_RAHUL,EMAIL,"UPI priya.nair@okicici failed for SAFF0004567, alternate phone 9999900001.",Verified last-4; no raw PAN needed.,2026-12-06 15:30:00,RESOLVED
+TKT903,CUST004,SUP_ANITA,VOICE,NRI KYC update: SSN 912-45-6789 and US phone +1-415-555-0199 🔐,Send W-8BEN form to meera.iyer@nri-us.com,2026-12-07 08:45:00,OPEN

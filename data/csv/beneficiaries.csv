@@ -1,0 +1,3 @@
+beneficiary_id,customer_id,beneficiary_name,beneficiary_account,ifsc,upi_handle,added_at
+BEN01,CUST001,Kavita Sharma,000044441111,SAFF0001234,kavita.s@oksbi,2025-05-10 09:00:00
+BEN02,CUST002,Suresh Menon,000088882222,SAFF0004567,suresh.m@okaxis,2025-07-22 18:15:00

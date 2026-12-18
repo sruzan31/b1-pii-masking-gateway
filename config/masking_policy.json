@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "Saffron Bank (BFSI-01) Zero-Trust Role-Based Masking Policy",
+  "security": {
+    "token_ttl_seconds": 300,
+    "burst_window_seconds": 60,
+    "burst_max_rows_per_role": {
+      "Support": 25,
+      "Analyst": 500,
+      "Admin": 10000
+    },
+    "anti_inference_min_cohort_size": 3,
+    "allowed_purposes": {
+      "Admin": ["audit", "compliance", "incident_response", "admin_ops"],
+      "Support": ["ticket_resolution", "customer_verification", "kyc_support"],
+      "Analyst": ["risk_modeling", "cohort_analytics", "fraud_detection", "portfolio_reporting"]
+    }
+  },
+  "roles": {
+    "Admin": {
+      "default_action": "ALLOW",
+      "tag_actions": {
+        "PII_HIGH": "ALLOW",
+        "PII_MODERATE": "ALLOW",
+        "JOIN_KEY": "ALLOW",
+        "FINANCIAL_CONFIDENTIAL": "ALLOW",
+        "FREE_TEXT": "ALLOW",
+        "PUBLIC": "ALLOW"
+      },
+      "column_overrides": {}
+    },
+    "Support": {
+      "default_action": "ALLOW",
+      "tag_actions": {
+        "PII_HIGH": "REDACT",
+        "PII_MODERATE": "PARTIAL",
+        "JOIN_KEY": "PARTIAL",
+        "FINANCIAL_CONFIDENTIAL": "REDACT",
+        "FREE_TEXT": "FREE_TEXT_SCRUB",
+        "PUBLIC": "ALLOW"
+      },
+      "column_overrides": {
+        "card_ref": "PARTIAL",
+        "card_no": "PARTIAL",
+        "customer_id": "ALLOW",
+        "full_name": "PARTIAL",
+        "phone": "PARTIAL",
+        "us_phone": "PARTIAL",
+        "email": "PARTIAL",
+        "account_no": "PARTIAL",
+        "ifsc": "ALLOW",
+        "fatca_flag": "ALLOW",
+        "tax_form": "ALLOW",
+        "cvv_hash": "REDACT",
+        "pan_no": "REDACT",
+        "aadhaar_no": "REDACT",
+        "ssn": "REDACT",
+        "dob": "REDACT",
+        "passport_no": "REDACT"
+      }
+    },
+    "Analyst": {
+      "default_action": "ALLOW",
+      "tag_actions": {
+        "PII_HIGH": "TOKENIZE",
+        "PII_MODERATE": "REDACT",
+        "JOIN_KEY": "HASH",
+        "FINANCIAL_CONFIDENTIAL": "BUCKET",
+        "FREE_TEXT": "FREE_TEXT_SCRUB",
+        "PUBLIC": "ALLOW"
+      },
+      "column_overrides": {
+        "customer_id": "HASH",
+        "account_no": "HASH",
+        "beneficiary_account": "HASH",
+        "card_ref": "TOKENIZE",
+        "card_no": "TOKENIZE",
+        "cvv_hash": "REDACT",
+        "amount": "ALLOW",
+        "curr_bal": "BUCKET",
+        "credit_limit": "BUCKET",
+        "outstanding_amt": "BUCKET",
+        "declared_income_inr": "BUCKET",
+        "sanctioned_amt_inr": "BUCKET",
+        "fatca_flag": "ALLOW",
+        "tax_form": "ALLOW"
+      }
+    }
+  }
+}

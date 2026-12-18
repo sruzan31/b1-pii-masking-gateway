@@ -1,0 +1,5 @@
+txn_id,account_no,customer_id,amount,txn_type,merchant,upi_id,txn_ts,remarks
+TXN1001,000012345678,CUST001,4500,UPI_DEBIT,BigBasket,aarav.sharma@oksbi,2026-12-01 09:15:00,Groceries order #441 🛒
+TXN1002,000098765432,CUST002,125000,NEFT_CREDIT,Vendor Settlement,priya.nair@okicici,2026-12-02 14:40:00,Invoice cleared via SAFF0004567
+TXN1003,000055556666,CUST003,950,UPI_DEBIT,Chai Point,rohan.d@ybl,2026-12-03 17:20:00,Evening chai ☕
+TXN1004,000077778888,CUST004,310000,WIRE_IN,Remittance US,meera.iyer@okhdfcbank,2026-12-04 06:00:00,NRE inward remittance

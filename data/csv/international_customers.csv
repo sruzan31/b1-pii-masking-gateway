@@ -1,0 +1,3 @@
+intl_id,customer_id,ssn,us_addr,us_phone,fatca_flag,tax_form,passport_no,country
+INTL01,CUST004,912-45-6789,"742 Evergreen Terrace, San Jose, CA 95112",+1-415-555-0199,Y,W-8BEN,Z1234567,USA
+INTL02,CUST005,999-00-1234,"221B Baker St Apt 4, New York, NY 10001",+1-212-555-0144,Y,W-9,M9876543,USA

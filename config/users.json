@@ -1,0 +1,19 @@
+{
+  "users": {
+    "saffron_admin_key_2026": {
+      "actor": "dpo_vikram",
+      "role": "Admin",
+      "tenant_id": "saffron_in"
+    },
+    "saffron_support_key_2026": {
+      "actor": "sup_anita",
+      "role": "Support",
+      "tenant_id": "saffron_in"
+    },
+    "saffron_analyst_key_2026": {
+      "actor": "risk_arjun",
+      "role": "Analyst",
+      "tenant_id": "saffron_in"
+    }
+  }
+}
